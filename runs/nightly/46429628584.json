@@ -1,0 +1,608 @@
+{
+ "attempt": 1,
+ "branch": "main",
+ "conclusion": "failure",
+ "created": "2026-11-30T13:33:41Z",
+ "event": "schedule",
+ "finished": "2026-11-30T15:43:54Z",
+ "head_sha": "3b5f5f82499d8c70641408dec008440d31293d94",
+ "jobs": [
+  {
+   "completed": "2026-11-30T13:34:06Z",
+   "conclusion": "failure",
+   "created": "2026-11-30T13:33:42Z",
+   "name": "repro",
+   "results": [],
+   "runner": null,
+   "seconds": 23,
+   "started": "2026-11-30T13:33:43Z",
+   "steps": [
+    {
+     "name": "Set up job",
+     "seconds": 1
+    },
+    {
+     "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+     "seconds": 2
+    },
+    {
+     "name": "apt cache key",
+     "seconds": 0
+    },
+    {
+     "name": "cache host packages",
+     "seconds": 1
+    },
+    {
+     "name": "install host tools",
+     "seconds": 16
+    },
+    {
+     "name": "install rust nightly",
+     "seconds": null
+    },
+    {
+     "name": "cache cargo registry",
+     "seconds": null
+    },
+    {
+     "name": "cache limine binaries",
+     "seconds": null
+    },
+    {
+     "name": "setup",
+     "seconds": null
+    },
+    {
+     "name": "make repro",
+     "seconds": null
+    },
+    {
+     "name": "runner record",
+     "seconds": 0
+    },
+    {
+     "name": "upload harness results",
+     "seconds": 0
+    },
+    {
+     "name": "upload runner record",
+     "seconds": 1
+    },
+    {
+     "name": "Post cache host packages",
+     "seconds": null
+    },
+    {
+     "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+     "seconds": 0
+    },
+    {
+     "name": "Complete job",
+     "seconds": 0
+    }
+   ]
+  },
+  {
+   "completed": "2026-11-30T13:34:00Z",
+   "conclusion": "failure",
+   "created": "2026-11-30T13:33:42Z",
+   "name": "release-profile",
+   "results": [],
+   "runner": null,
+   "seconds": 16,
+   "started": "2026-11-30T13:33:44Z",
+   "steps": [
+    {
+     "name": "Set up job",
+     "seconds": 1
+    },
+    {
+     "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+     "seconds": 2
+    },
+    {
+     "name": "apt cache key",
+     "seconds": 0
+    },
+    {
+     "name": "cache host packages",
+     "seconds": 1
+    },
+    {
+     "name": "install host tools",
+     "seconds": 8
+    },
+    {
+     "name": "install rust nightly",
+     "seconds": null
+    },
+    {
+     "name": "cache cargo registry",
+     "seconds": null
+    },
+    {
+     "name": "cache limine binaries",
+     "seconds": null
+    },
+    {
+     "name": "setup",
+     "seconds": null
+    },
+    {
+     "name": "make CARGO_PROFILE=release test-e2e test-kernel",
+     "seconds": null
+    },
+    {
+     "name": "upload failed-run cores",
+     "seconds": 1
+    },
+    {
+     "name": "runner record",
+     "seconds": 0
+    },
+    {
+     "name": "upload harness results",
+     "seconds": 0
+    },
+    {
+     "name": "upload runner record",
+     "seconds": 1
+    },
+    {
+     "name": "Post cache host packages",
+     "seconds": null
+    },
+    {
+     "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+     "seconds": 0
+    },
+    {
+     "name": "Complete job",
+     "seconds": 0
+    }
+   ]
+  },
+  {
+   "completed": "2026-11-30T13:35:27Z",
+   "conclusion": "failure",
+   "created": "2026-11-30T13:33:42Z",
+   "name": "kvm",
+   "results": [],
+   "runner": null,
+   "seconds": 103,
+   "started": "2026-11-30T13:33:44Z",
+   "steps": [
+    {
+     "name": "Set up job",
+     "seconds": 1
+    },
+    {
+     "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+     "seconds": 2
+    },
+    {
+     "name": "apt cache key",
+     "seconds": 0
+    },
+    {
+     "name": "cache host packages",
+     "seconds": 1
+    },
+    {
+     "name": "install host tools",
+     "seconds": 8
+    },
+    {
+     "name": "open /dev/kvm",
+     "seconds": null
+    },
+    {
+     "name": "install rust nightly",
+     "seconds": null
+    },
+    {
+     "name": "cache cargo registry",
+     "seconds": null
+    },
+    {
+     "name": "cache limine binaries",
+     "seconds": null
+    },
+    {
+     "name": "setup",
+     "seconds": null
+    },
+    {
+     "name": "make test-kernel (kvm)",
+     "seconds": 56
+    },
+    {
+     "name": "make test-e2e (kvm)",
+     "seconds": 10
+    },
+    {
+     "name": "make test-e2e (kvm, -smp 1)",
+     "seconds": 0
+    },
+    {
+     "name": "make test-lapic-fallback (kvm)",
+     "seconds": 0
+    },
+    {
+     "name": "make test-kernel-smp4 (kvm, \u00a710.10 selection x20)",
+     "seconds": 0
+    },
+    {
+     "name": "make test-irqoff (kvm)",
+     "seconds": 21
+    },
+    {
+     "name": "upload failed-run cores",
+     "seconds": 0
+    },
+    {
+     "name": "runner record",
+     "seconds": 0
+    },
+    {
+     "name": "upload harness results",
+     "seconds": 0
+    },
+    {
+     "name": "upload runner record",
+     "seconds": 1
+    },
+    {
+     "name": "Post cache host packages",
+     "seconds": null
+    },
+    {
+     "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+     "seconds": 0
+    },
+    {
+     "name": "Complete job",
+     "seconds": 0
+    }
+   ]
+  },
+  {
+   "completed": "2026-11-30T13:33:50Z",
+   "conclusion": "success",
+   "created": "2026-11-30T13:33:42Z",
+   "name": "provenance-fetch",
+   "results": [],
+   "runner": null,
+   "seconds": 7,
+   "started": "2026-11-30T13:33:43Z",
+   "steps": [
+    {
+     "name": "Set up job",
+     "seconds": 1
+    },
+    {
+     "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+     "seconds": 1
+    },
+    {
+     "name": "python3 scripts/check_provenance.py --fetch",
+     "seconds": 1
+    },
+    {
+     "name": "runner record",
+     "seconds": 0
+    },
+    {
+     "name": "upload harness results",
+     "seconds": 0
+    },
+    {
+     "name": "upload runner record",
+     "seconds": 1
+    },
+    {
+     "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+     "seconds": 0
+    },
+    {
+     "name": "Complete job",
+     "seconds": 0
+    }
+   ]
+  },
+  {
+   "completed": "2026-11-30T15:43:54Z",
+   "conclusion": "success",
+   "created": "2026-11-30T13:33:42Z",
+   "name": "miri",
+   "results": [],
+   "runner": null,
+   "seconds": 7167,
+   "started": "2026-11-30T13:44:27Z",
+   "steps": [
+    {
+     "name": "Set up job",
+     "seconds": 1
+    },
+    {
+     "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+     "seconds": 1
+    },
+    {
+     "name": "install rust nightly",
+     "seconds": 11
+    },
+    {
+     "name": "cache cargo registry",
+     "seconds": 1
+    },
+    {
+     "name": "make miri",
+     "seconds": 7147
+    },
+    {
+     "name": "runner record",
+     "seconds": 0
+    },
+    {
+     "name": "upload harness results",
+     "seconds": 0
+    },
+    {
+     "name": "upload runner record",
+     "seconds": 1
+    },
+    {
+     "name": "Post cache cargo registry",
+     "seconds": 0
+    },
+    {
+     "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+     "seconds": 0
+    },
+    {
+     "name": "Complete job",
+     "seconds": 0
+    }
+   ]
+  },
+  {
+   "completed": "2026-11-30T13:44:26Z",
+   "conclusion": "success",
+   "created": "2026-11-30T13:33:42Z",
+   "name": "models",
+   "results": [],
+   "runner": null,
+   "seconds": 618,
+   "started": "2026-11-30T13:34:08Z",
+   "steps": [
+    {
+     "name": "Set up job",
+     "seconds": 2
+    },
+    {
+     "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+     "seconds": 5
+    },
+    {
+     "name": "install rust nightly",
+     "seconds": 9
+    },
+    {
+     "name": "cache cargo registry",
+     "seconds": 2
+    },
+    {
+     "name": "./setup.sh --kani && make models",
+     "seconds": 597
+    },
+    {
+     "name": "runner record",
+     "seconds": 0
+    },
+    {
+     "name": "upload harness results",
+     "seconds": 0
+    },
+    {
+     "name": "upload runner record",
+     "seconds": 1
+    },
+    {
+     "name": "Post cache cargo registry",
+     "seconds": 0
+    },
+    {
+     "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+     "seconds": 0
+    },
+    {
+     "name": "Complete job",
+     "seconds": 0
+    }
+   ]
+  },
+  {
+   "completed": "2026-11-30T13:34:18Z",
+   "conclusion": "success",
+   "created": "2026-11-30T13:33:42Z",
+   "name": "deny-advisories",
+   "results": [],
+   "runner": null,
+   "seconds": 26,
+   "started": "2026-11-30T13:33:52Z",
+   "steps": [
+    {
+     "name": "Set up job",
+     "seconds": 1
+    },
+    {
+     "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+     "seconds": 2
+    },
+    {
+     "name": "install rust nightly",
+     "seconds": 8
+    },
+    {
+     "name": "install cargo-deny",
+     "seconds": 0
+    },
+    {
+     "name": "cargo deny check advisories",
+     "seconds": 9
+    },
+    {
+     "name": "runner record",
+     "seconds": 0
+    },
+    {
+     "name": "upload harness results",
+     "seconds": 0
+    },
+    {
+     "name": "upload runner record",
+     "seconds": 2
+    },
+    {
+     "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+     "seconds": 0
+    },
+    {
+     "name": "Complete job",
+     "seconds": 0
+    }
+   ]
+  },
+  {
+   "completed": "2026-11-30T13:35:05Z",
+   "conclusion": "success",
+   "created": "2026-11-30T13:33:42Z",
+   "name": "budget",
+   "results": [],
+   "runner": null,
+   "seconds": 28,
+   "started": "2026-11-30T13:34:37Z",
+   "steps": [
+    {
+     "name": "Set up job",
+     "seconds": 2
+    },
+    {
+     "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+     "seconds": 3
+    },
+    {
+     "name": "make ci-budget",
+     "seconds": 18
+    },
+    {
+     "name": "runner record",
+     "seconds": 0
+    },
+    {
+     "name": "upload harness results",
+     "seconds": 0
+    },
+    {
+     "name": "upload runner record",
+     "seconds": 2
+    },
+    {
+     "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+     "seconds": 0
+    },
+    {
+     "name": "Complete job",
+     "seconds": 0
+    }
+   ]
+  },
+  {
+   "completed": "2026-11-30T13:34:34Z",
+   "conclusion": "failure",
+   "created": "2026-11-30T13:33:42Z",
+   "name": "irqoff",
+   "results": [],
+   "runner": null,
+   "seconds": 14,
+   "started": "2026-11-30T13:34:20Z",
+   "steps": [
+    {
+     "name": "Set up job",
+     "seconds": 1
+    },
+    {
+     "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+     "seconds": 2
+    },
+    {
+     "name": "apt cache key",
+     "seconds": 0
+    },
+    {
+     "name": "cache host packages",
+     "seconds": 1
+    },
+    {
+     "name": "install host tools",
+     "seconds": 7
+    },
+    {
+     "name": "install rust nightly",
+     "seconds": null
+    },
+    {
+     "name": "cache cargo registry",
+     "seconds": null
+    },
+    {
+     "name": "cache limine binaries",
+     "seconds": null
+    },
+    {
+     "name": "setup",
+     "seconds": null
+    },
+    {
+     "name": "make test-irqoff",
+     "seconds": null
+    },
+    {
+     "name": "upload failed-run cores",
+     "seconds": 0
+    },
+    {
+     "name": "runner record",
+     "seconds": 0
+    },
+    {
+     "name": "upload harness results",
+     "seconds": 0
+    },
+    {
+     "name": "upload runner record",
+     "seconds": 1
+    },
+    {
+     "name": "Post cache host packages",
+     "seconds": null
+    },
+    {
+     "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+     "seconds": 1
+    },
+    {
+     "name": "Complete job",
+     "seconds": 0
+    }
+   ]
+  }
+ ],
+ "run_id": 46429628584,
+ "runner": null,
+ "schema": 1,
+ "started": "2026-11-30T13:33:41Z",
+ "workflow": "nightly"
+}
