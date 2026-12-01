@@ -1,0 +1,87 @@
+{
+ "attempt": 1,
+ "branch": "main",
+ "conclusion": "failure",
+ "created": "2026-12-01T22:53:30Z",
+ "event": "schedule",
+ "finished": "2026-12-01T23:38:41Z",
+ "head_sha": "3b5f5f82499d8c70641408dec008440d31293d94",
+ "jobs": [
+  {
+   "completed": "2026-12-01T23:23:41Z",
+   "conclusion": "success",
+   "created": "2026-12-01T22:53:30Z",
+   "name": "check",
+   "results": [],
+   "runner": null,
+   "seconds": 1508,
+   "started": "2026-12-01T22:58:33Z",
+   "steps": [
+    {
+     "name": "Set up job",
+     "seconds": 1
+    },
+    {
+     "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+     "seconds": 3
+    },
+    {
+     "name": "install host tools",
+     "seconds": 30
+    },
+    {
+     "name": "install python linters",
+     "seconds": 8
+    },
+    {
+     "name": "install rust",
+     "seconds": 16
+    },
+    {
+     "name": "setup",
+     "seconds": 13
+    },
+    {
+     "name": "install cargo-deny",
+     "seconds": 133
+    },
+    {
+     "name": "make check",
+     "seconds": 497
+    },
+    {
+     "name": "./setup.sh --kani && make models",
+     "seconds": 796
+    },
+    {
+     "name": "upload harness results",
+     "seconds": 1
+    },
+    {
+     "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+     "seconds": 1
+    },
+    {
+     "name": "Complete job",
+     "seconds": 7
+    }
+   ]
+  },
+  {
+   "completed": "2026-12-01T23:38:41Z",
+   "conclusion": "cancelled",
+   "created": "2026-12-01T22:53:30Z",
+   "name": "test",
+   "results": [],
+   "runner": null,
+   "seconds": 2711,
+   "started": "2026-12-01T22:53:30Z",
+   "steps": []
+  }
+ ],
+ "run_id": 46764418249,
+ "runner": null,
+ "schema": 1,
+ "started": "2026-12-01T22:53:30Z",
+ "workflow": "macos"
+}
