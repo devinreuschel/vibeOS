@@ -1389,7 +1389,9 @@ at `d494350c` (ci run 37174743575, a push to `main` on hosted `ubuntu-26.04` run
 jobs, which ran in parallel, 40 to 87 s each, beside a 222 s `build`. A fmt or
 hostlib lint failure should go red in about a minute without starting QEMU. Host packages come from a
 cache (ROADMAP §10.1): `check`, `build` and `tier` each name theirs in `APT_PACKAGES` and restore
-`~/apt-cache` under the key `apt-<ImageOS>-<ImageVersion>-<sha256 of the list>`; a hit installs the
+`~/apt-cache` under the key `apt-<ImageOS>-<ImageVersion>-<sha256>`, whose hash covers the list and
+the packages the runner has installed (a miss saves only what that runner lacked, and GitHub's AWS
+and Azure runners carry different packages under one image version); a hit installs the
 cached `.deb` files with `dpkg -i`, with no `apt-get update` and no download, and a miss runs
 `apt-get install` with `APT::Keep-Downloaded-Packages=true` and saves what it downloaded. `build`
 and `tier` write the runner's CPU model to the job summary, so the "after" figure, a `ci` run on

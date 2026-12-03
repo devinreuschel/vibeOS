@@ -298,6 +298,7 @@ def _hpet_on(cfg: QemuConfig) -> bool:
 
 
 CLOCKSOURCE_PREFIX = "vibeOS: time: clocksource "
+TSC_SKEW_PREFIX = "vibeOS: smp: tsc skew "
 
 
 def expected_clocksource(cfg: QemuConfig) -> str:
@@ -313,13 +314,16 @@ def expected_clocksource(cfg: QemuConfig) -> str:
 def check_clocksource(lines: list[str], cfg: QemuConfig) -> None:
     """The boot's kernel lines hold `vibeOS: time: clocksource <name>` with
     the name `expected_clocksource` gives for `cfg`. Raises `HarnessError`
-    naming the line it wanted and the one it got."""
+    naming the line it wanted, the one it got, and the boot's TSC skew line,
+    since a backward step is why a kernel with an invariant TSC refuses it."""
     want = expected_clocksource(cfg)
     got = [ln for ln in frame.kernel_lines(lines) if ln.startswith(CLOCKSOURCE_PREFIX)]
     if f"{CLOCKSOURCE_PREFIX}{want}" in got:
         return
     seen = got[0] if got else "no clocksource line"
-    raise HarnessError(f"expected {CLOCKSOURCE_PREFIX}{want}, got {seen!r}")
+    skew = [ln for ln in frame.kernel_lines(lines) if ln.startswith(TSC_SKEW_PREFIX)]
+    why = f" ({skew[0]})" if skew else ""
+    raise HarnessError(f"expected {CLOCKSOURCE_PREFIX}{want}, got {seen!r}{why}")
 
 
 def check_boot_cpu(lines: list[str], cfg: QemuConfig) -> None:
