@@ -43,6 +43,11 @@ class CheckClocksource(unittest.TestCase):
         with self.assertRaisesRegex(HarnessError, "clocksource tsc.*got.*hpet"):
             check_clocksource(_lines("hpet"), _cfg("kvm"))
 
+    def test_failure_names_the_tsc_skew(self) -> None:
+        lines = [f"{FRAME}vibeOS: smp: tsc skew 42 cycles", *_lines("hpet")]
+        with self.assertRaisesRegex(HarnessError, "tsc skew 42 cycles"):
+            check_clocksource(lines, _cfg("kvm"))
+
     def test_tcg_wants_hpet_then_pm_timer(self) -> None:
         check_clocksource(_lines("hpet"), _cfg("tcg"))
         check_clocksource(_lines("acpi_pm"), _cfg("tcg", hpet=False))

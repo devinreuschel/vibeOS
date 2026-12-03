@@ -42,14 +42,15 @@ jobs:
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: python3 scripts/check_gate_inputs.py --base "$BASE_SHA" --head "$HEAD_SHA"
 
-      # Host packages from a cache keyed by the runner image and the package
-      # list (ROADMAP §10.1, DESIGN §8.6): a hit installs the cached .deb files
+      # Host packages from a cache keyed by the runner image, the packages
+      # it has installed and the package list (ROADMAP §10.1, DESIGN §8.6): a hit installs the cached .deb files
       # with no `apt-get update` and no download; a miss installs as before
       # and saves what apt downloaded.
       - name: apt cache key
         id: apt-key
         run: |
-          sum=$(printf '%s' "$APT_PACKAGES" | sha256sum | cut -d' ' -f1)
+          host=$(dpkg-query -W -f='${Package}:${Architecture}=${Version} ${db:Status-Status}\n' | LC_ALL=C sort | sha256sum | cut -d' ' -f1)
+          sum=$(printf '%s %s' "$host" "$APT_PACKAGES" | sha256sum | cut -d' ' -f1)
           echo "key=apt-$ImageOS-$ImageVersion-$sum" >> "$GITHUB_OUTPUT"
 
       - name: cache host packages
@@ -177,14 +178,15 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
-      # Host packages from a cache keyed by the runner image and the package
-      # list (ROADMAP §10.1, DESIGN §8.6): a hit installs the cached .deb files
+      # Host packages from a cache keyed by the runner image, the packages
+      # it has installed and the package list (ROADMAP §10.1, DESIGN §8.6): a hit installs the cached .deb files
       # with no `apt-get update` and no download; a miss installs as before
       # and saves what apt downloaded.
       - name: apt cache key
         id: apt-key
         run: |
-          sum=$(printf '%s' "$APT_PACKAGES" | sha256sum | cut -d' ' -f1)
+          host=$(dpkg-query -W -f='${Package}:${Architecture}=${Version} ${db:Status-Status}\n' | LC_ALL=C sort | sha256sum | cut -d' ' -f1)
+          sum=$(printf '%s %s' "$host" "$APT_PACKAGES" | sha256sum | cut -d' ' -f1)
           echo "key=apt-$ImageOS-$ImageVersion-$sum" >> "$GITHUB_OUTPUT"
 
       - name: cache host packages
@@ -401,14 +403,15 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
-      # Host packages from a cache keyed by the runner image and the package
-      # list (ROADMAP §10.1, DESIGN §8.6): a hit installs the cached .deb files
+      # Host packages from a cache keyed by the runner image, the packages
+      # it has installed and the package list (ROADMAP §10.1, DESIGN §8.6): a hit installs the cached .deb files
       # with no `apt-get update` and no download; a miss installs as before
       # and saves what apt downloaded.
       - name: apt cache key
         id: apt-key
         run: |
-          sum=$(printf '%s' "$APT_PACKAGES" | sha256sum | cut -d' ' -f1)
+          host=$(dpkg-query -W -f='${Package}:${Architecture}=${Version} ${db:Status-Status}\n' | LC_ALL=C sort | sha256sum | cut -d' ' -f1)
+          sum=$(printf '%s %s' "$host" "$APT_PACKAGES" | sha256sum | cut -d' ' -f1)
           echo "key=apt-$ImageOS-$ImageVersion-$sum" >> "$GITHUB_OUTPUT"
 
       - name: cache host packages
