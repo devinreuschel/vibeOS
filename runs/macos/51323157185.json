@@ -1,0 +1,38 @@
+{
+ "attempt": 1,
+ "branch": "main",
+ "conclusion": "failure",
+ "created": "2026-12-23T11:40:01Z",
+ "event": "schedule",
+ "finished": "2026-12-23T12:10:04Z",
+ "head_sha": "3b5f5f82499d8c70641408dec008440d31293d94",
+ "jobs": [
+  {
+   "completed": "2026-12-23T11:55:03Z",
+   "conclusion": "cancelled",
+   "created": "2026-12-23T11:40:02Z",
+   "name": "test",
+   "results": [],
+   "runner": null,
+   "seconds": 901,
+   "started": "2026-12-23T11:40:02Z",
+   "steps": []
+  },
+  {
+   "completed": "2026-12-23T12:10:04Z",
+   "conclusion": "cancelled",
+   "created": "2026-12-23T11:40:02Z",
+   "name": "check",
+   "results": [],
+   "runner": null,
+   "seconds": 1802,
+   "started": "2026-12-23T11:40:02Z",
+   "steps": []
+  }
+ ],
+ "run_id": 51323157185,
+ "runner": null,
+ "schema": 1,
+ "started": "2026-12-23T11:40:01Z",
+ "workflow": "macos"
+}
